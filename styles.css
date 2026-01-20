@@ -1,0 +1,182 @@
+:root {
+  --bone: #f3efe8;
+  --sand: #c7b8a3;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--bone);
+  background: #0b0f12;
+  min-height: 100vh;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: url("https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=2000&q=80")
+    center center/cover no-repeat;
+  will-change: transform;
+  transition: filter 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: blur(0px);
+}
+
+h1,
+h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 500;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+.hero {
+  position: relative;
+  min-height: 110vh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 12vh 8vw;
+  isolation: isolate;
+  --text-opacity: 1;
+  --text-blur: 0px;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 6;
+  max-width: 560px;
+  display: grid;
+  gap: 18px;
+  animation: fadeUp 1.2s ease both;
+  opacity: var(--text-opacity);
+  filter: blur(var(--text-blur));
+  text-align: center;
+  justify-items: center;
+  transform: translateY(0);
+  transition:
+    opacity 300ms ease,
+    transform 300ms ease,
+    filter 300ms ease;
+  will-change: opacity, transform, filter;
+}
+
+.hero-content.is-hidden {
+  opacity: 0;
+  transform: translateY(12px);
+  filter: blur(2px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  font-size: 0.7rem;
+  color: var(--sand);
+}
+
+h1 {
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  line-height: 0.95;
+}
+
+.subhead {
+  color: rgba(243, 239, 232, 0.75);
+  font-size: 1.05rem;
+  max-width: 420px;
+}
+
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 6vh;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: grid;
+  gap: 8px;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--sand);
+  align-items: center;
+}
+
+.scroll-cue i {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(180deg, var(--sand), transparent);
+  justify-self: center;
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+.content {
+  padding: 14vh 8vw;
+  background: #0b0f12;
+}
+
+.content-inner {
+  max-width: 640px;
+  color: var(--bone);
+  display: grid;
+  gap: 14px;
+}
+
+.content-inner h2 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scaleY(0.6);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero {
+    padding: 12vh 6vw;
+  }
+
+  .scroll-cue {
+    display: none;
+  }
+
+  .eyebrow {
+    letter-spacing: 0.25em;
+  }
+}
